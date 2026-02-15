@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zájezdy – Bazzik & Hejlinka Travel</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#faf6f0;--sand-dark:#f0e8da;--ocean:#1a6985;--ocean-deep:#0d4f66;--ocean-light:#e6f4f8;--sunset:#e8734a;--sunset-light:#fff0ea;--gold:#c8956c;--gold-light:#f5e6d0;--forest:#2d6a4f;--forest-light:#e8f5ee;--text:#2c2418;--text2:#7a6e5f;--white:#ffffff;--shadow:0 4px 30px rgba(44,36,24,0.08);--shadow-lg:0 12px 50px rgba(44,36,24,0.12)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:'DM Sans',sans-serif;background:var(--sand);color:var(--text);overflow-x:hidden;line-height:1.7}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 48px;display:flex;justify-content:space-between;align-items:center;background:rgba(250,246,240,0.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(200,149,108,0.15);transition:all .3s}
+nav.scrolled{padding:10px 48px;box-shadow:var(--shadow)}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nav-logo-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--ocean),var(--sunset));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;box-shadow:0 4px 15px rgba(26,105,133,0.25)}
+.nav-logo-text{font-family:'Playfair Display',serif;font-weight:800;font-size:22px;color:var(--ocean-deep)}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-weight:600;font-size:14px;padding:8px 18px;border-radius:10px;transition:all .3s}
+.nav-links a:hover,.nav-links a.active{color:var(--ocean);background:var(--ocean-light)}
+.nav-cta{padding:10px 24px;background:var(--sunset);color:#fff;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;transition:all .3s;box-shadow:0 4px 15px rgba(232,115,74,0.3)}
+.nav-cta:hover{transform:translateY(-2px)}
+.mob-btn{display:none;background:none;border:none;color:var(--text);font-size:26px;cursor:pointer}
+.page-hero{padding:140px 48px 80px;text-align:center;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(180deg,var(--sunset-light) 0%,var(--sand) 100%);z-index:0}
+.page-hero>*{position:relative;z-index:1}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,60px);margin-bottom:16px}
+.page-hero p{color:var(--text2);font-size:18px;max-width:560px;margin:0 auto}
+.section-pad{padding:80px 48px;max-width:1280px;margin:0 auto}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--sunset);margin-bottom:12px}
+.section-label .dot{width:8px;height:8px;background:var(--sunset);border-radius:50%}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,42px);margin-bottom:16px}
+.section-desc{color:var(--text2);max-width:560px;font-size:17px;margin-bottom:50px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:14px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:15px;cursor:pointer;transition:all .3s;text-decoration:none;border:none}
+.btn-primary{background:var(--ocean);color:#fff;box-shadow:0 6px 20px rgba(26,105,133,0.3)}
+.btn-primary:hover{transform:translateY(-3px);background:var(--ocean-deep)}
+.btn-sunset{background:var(--sunset);color:#fff;box-shadow:0 6px 20px rgba(232,115,74,0.3)}
+.btn-sunset:hover{transform:translateY(-3px)}
+.btn-outline{background:transparent;color:var(--ocean);border:2px solid var(--ocean)}
+.btn-outline:hover{background:var(--ocean-light);transform:translateY(-3px)}
+.btn-sm{padding:10px 22px;font-size:13px;border-radius:10px}
+
+/* FEATURED TOUR */
+.featured-tour{background:var(--white);border-radius:28px;overflow:hidden;box-shadow:var(--shadow-lg);display:grid;grid-template-columns:1fr 1fr;margin-bottom:60px;border:2px solid rgba(200,149,108,0.1)}
+.ft-visual{background:linear-gradient(135deg,#0077b6,#00b4d8,#90e0ef);padding:60px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;position:relative;overflow:hidden}
+.ft-visual::before{content:'';position:absolute;bottom:-20px;right:-20px;width:200px;height:200px;background:rgba(255,255,255,0.08);border-radius:50%}
+.ft-emoji{font-size:100px;margin-bottom:20px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.2))}
+.ft-badge{background:var(--sunset);color:#fff;padding:8px 24px;border-radius:30px;font-weight:700;font-size:14px;letter-spacing:1px}
+.ft-content{padding:60px 48px;display:flex;flex-direction:column;justify-content:center}
+.ft-content h2{font-family:'Playfair Display',serif;font-size:36px;margin-bottom:16px}
+.ft-content>p{color:var(--text2);font-size:16px;line-height:1.8;margin-bottom:24px}
+.ft-features{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
+.ft-feat{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text2)}
+.ft-feat span{font-size:18px}
+.ft-price{font-family:'Playfair Display',serif;font-size:42px;font-weight:800;color:var(--ocean);margin-bottom:20px}
+.ft-price small{font-size:16px;color:var(--text2);font-family:'DM Sans',sans-serif;font-weight:400}
+
+/* TOUR CARDS */
+.tour-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.tour-card{background:var(--white);border-radius:24px;padding:36px 32px;transition:all .4s;position:relative;overflow:hidden;border:2px solid transparent;box-shadow:var(--shadow)}
+.tour-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.tour-card:nth-child(1)::before{background:linear-gradient(90deg,var(--ocean),var(--forest))}
+.tour-card:nth-child(2)::before{background:linear-gradient(90deg,var(--sunset),var(--gold))}
+.tour-card:nth-child(3)::before{background:linear-gradient(90deg,var(--forest),var(--ocean))}
+.tour-card:nth-child(4)::before{background:linear-gradient(90deg,var(--gold),var(--sunset))}
+.tour-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);border-color:rgba(200,149,108,0.2)}
+.tour-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+.tour-icon{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;background:var(--sand)}
+.tbadge{padding:5px 14px;border-radius:20px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.badge-hot{background:var(--sunset-light);color:var(--sunset)}
+.badge-new{background:var(--ocean-light);color:var(--ocean)}
+.badge-vip{background:var(--gold-light);color:var(--gold)}
+.badge-family{background:var(--forest-light);color:var(--forest)}
+.tour-card h3{font-family:'Playfair Display',serif;font-size:24px;margin-bottom:12px}
+.tour-card>p{color:var(--text2);font-size:15px;line-height:1.8;margin-bottom:22px}
+.tfeats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tfeat{background:var(--sand);padding:6px 14px;border-radius:8px;font-size:12px;color:var(--text2);font-weight:500}
+.tfoot{display:flex;justify-content:space-between;align-items:center;padding-top:20px;border-top:1px solid rgba(200,149,108,0.15)}
+.tprice{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--ocean)}
+.tprice small{font-size:13px;color:var(--text2);font-family:'DM Sans',sans-serif;font-weight:400}
+
+/* CUSTOM TOUR CTA */
+.custom-cta{background:linear-gradient(135deg,var(--ocean),var(--ocean-deep));border-radius:28px;padding:60px;text-align:center;margin-top:60px;position:relative;overflow:hidden}
+.custom-cta::before{content:'';position:absolute;top:-50%;right:-20%;width:400px;height:400px;background:radial-gradient(circle,rgba(255,255,255,0.05),transparent);border-radius:50%}
+.custom-cta h2{font-family:'Playfair Display',serif;font-size:36px;color:#fff;margin-bottom:12px;position:relative}
+.custom-cta p{color:rgba(255,255,255,0.7);font-size:17px;max-width:500px;margin:0 auto 28px;position:relative}
+.btn-white{background:#fff;color:var(--ocean);font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,0.15);position:relative}
+.btn-white:hover{transform:translateY(-3px)}
+
+.fade-in{opacity:0;transform:translateY(30px);transition:all .6s ease-out}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+footer{background:var(--text);color:rgba(255,255,255,0.7);padding:60px 48px 30px}
+.footer-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand p{margin-top:16px;font-size:14px;line-height:1.7;max-width:300px}
+.footer-brand .nav-logo{margin-bottom:8px}.footer-brand .nav-logo-text{color:#fff}
+.fcol h4{font-family:'Playfair Display',serif;color:#fff;margin-bottom:16px;font-size:16px}
+.fcol a{display:block;color:rgba(255,255,255,0.55);text-decoration:none;font-size:14px;margin-bottom:10px;transition:color .3s}
+.fcol a:hover{color:var(--sunset)}
+.footer-bottom{max-width:1280px;margin:0 auto;padding-top:24px;border-top:1px solid rgba(255,255,255,0.1);display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.fsocials{display:flex;gap:12px}.fsocials a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:18px}
+
+@media(max-width:1024px){.featured-tour{grid-template-columns:1fr}.tour-grid{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){nav{padding:12px 20px}.nav-links{display:none}.mob-btn{display:block}.nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--sand);padding:20px;box-shadow:var(--shadow)}.page-hero{padding:120px 20px 60px}.section-pad{padding:60px 20px}.footer-inner{grid-template-columns:1fr}.footer-bottom{flex-direction:column;gap:12px}.custom-cta{padding:40px 24px}}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo"><div class="nav-logo-icon">🐾</div><span class="nav-logo-text">B&H Travel</span></a>
+  <button class="mob-btn" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Domů</a></li>
+    <li><a href="destinace.html">Destinace</a></li>
+    <li><a href="zajezdy.html" class="active">Zájezdy</a></li>
+    <li><a href="o-nas.html">O nás</a></li>
+    <li><a href="kontakt.html">Kontakt</a></li>
+  </ul>
+  <a href="kontakt.html" class="nav-cta">Naplánovat cestu ✈️</a>
+</nav>
+
+<div class="page-hero">
+  <h1>📋 Naše zájezdy</h1>
+  <p>Vyberte si z připravených balíčků nebo si nechte sestavit zájezd na míru od Bazzika a Hejlinky.</p>
+</div>
+
+<div class="section-pad">
+
+  <!-- FEATURED -->
+  <div class="featured-tour fade-in">
+    <div class="ft-visual">
+      <div class="ft-emoji">🏝️</div>
+      <div class="ft-badge">⭐ Zájezd měsíce</div>
+    </div>
+    <div class="ft-content">
+      <h2>Bali – Ostrov bohů</h2>
+      <p>14 dní v tropickém ráji s plným servisem. Pet-friendly ubytování, soukromý průvodce a nezapomenutelné zážitky od rýžových teras po podmořský svět.</p>
+      <div class="ft-features">
+        <div class="ft-feat"><span>✈️</span> Zpáteční letenky</div>
+        <div class="ft-feat"><span>🏨</span> 5★ Resort</div>
+        <div class="ft-feat"><span>🐾</span> Pet-friendly</div>
+        <div class="ft-feat"><span>🍽️</span> All-inclusive</div>
+        <div class="ft-feat"><span>🗺️</span> Soukromý průvodce</div>
+        <div class="ft-feat"><span>💆</span> Spa balíček</div>
+      </div>
+      <div class="ft-price">49 990 Kč <small>/os.</small></div>
+      <a href="kontakt.html" class="btn btn-sunset">🐾 Rezervovat nyní</a>
+    </div>
+  </div>
+
+  <!-- TOURS GRID -->
+  <div class="section-label"><span class="dot"></span> Všechny balíčky</div>
+  <h2 class="section-title">Vyberte si svůj styl cestování</h2>
+  <p class="section-desc">Každý balíček je prověřený Bazzikem i Hejlinkou osobně.</p>
+
+  <div class="tour-grid">
+    <div class="tour-card fade-in">
+      <div class="tour-header"><div class="tour-icon">🌊</div><span class="tbadge badge-hot">Bestseller</span></div>
+      <h3>Tlapky na pláži</h3>
+      <p>Relaxační pobyt u moře pro celou rodinu včetně mazlíčků. Letecká doprava, 4★ hotel s pet-friendly pokoji a polopenzí.</p>
+      <div class="tfeats"><span class="tfeat">✈️ Letenky</span><span class="tfeat">🏨 4★ Hotel</span><span class="tfeat">🐾 Pet-friendly</span><span class="tfeat">🍽️ Polopenze</span><span class="tfeat">7 nocí</span></div>
+      <div class="tfoot"><span class="tprice">19 990 Kč <small>/os.</small></span><a href="kontakt.html" class="btn btn-primary btn-sm">Rezervovat</a></div>
+    </div>
+
+    <div class="tour-card fade-in">
+      <div class="tour-header"><div class="tour-icon">🏔️</div><span class="tbadge badge-new">Novinka</span></div>
+      <h3>Horská expedice</h3>
+      <p>Turistické dobrodružství v Alpách nebo Norsku. Treking, výhledy z vrcholků a večery u ohně. Ideální pro aktivní cestovatele.</p>
+      <div class="tfeats"><span class="tfeat">🚐 Doprava</span><span class="tfeat">🏕️ Ubytování</span><span class="tfeat">🗺️ Průvodce</span><span class="tfeat">🍳 Plná penze</span><span class="tfeat">10 nocí</span></div>
+      <div class="tfoot"><span class="tprice">27 490 Kč <small>/os.</small></span><a href="kontakt.html" class="btn btn-sunset btn-sm">Rezervovat</a></div>
+    </div>
+
+    <div class="tour-card fade-in">
+      <div class="tour-header"><div class="tour-icon">👑</div><span class="tbadge badge-vip">VIP</span></div>
+      <h3>Luxusní únik</h3>
+      <p>All-inclusive 5★ zážitek na Maledivách nebo Bali. Soukromá vila, lázně a osobní průvodce Bazzik.</p>
+      <div class="tfeats"><span class="tfeat">✈️ Business class</span><span class="tfeat">🏝️ 5★ Vila</span><span class="tfeat">💆 Lázně</span><span class="tfeat">🍷 All-inclusive</span><span class="tfeat">14 nocí</span></div>
+      <div class="tfoot"><span class="tprice">89 990 Kč <small>/os.</small></span><a href="kontakt.html" class="btn btn-outline btn-sm">Poptat</a></div>
+    </div>
+
+    <div class="tour-card fade-in">
+      <div class="tour-header"><div class="tour-icon">👨‍👩‍👧‍👦</div><span class="tbadge badge-family">Rodinný</span></div>
+      <h3>Rodinné dobrodružství</h3>
+      <p>Zábava pro celou rodinu – od dětí po prarodiče. Animace, dětské kluby, výlety přizpůsobené všem věkovým kategoriím.</p>
+      <div class="tfeats"><span class="tfeat">✈️ Letenky</span><span class="tfeat">🏨 Family resort</span><span class="tfeat">🎮 Animace</span><span class="tfeat">🍽️ All-inclusive</span><span class="tfeat">10 nocí</span></div>
+      <div class="tfoot"><span class="tprice">24 990 Kč <small>/os.</small></span><a href="kontakt.html" class="btn btn-primary btn-sm">Rezervovat</a></div>
+    </div>
+  </div>
+
+  <!-- CUSTOM -->
+  <div class="custom-cta fade-in">
+    <h2>🐾 Zájezd na míru?</h2>
+    <p>Napište nám, co si představujete, a Bazzik s Hejlinkou vám sestaví dokonalou dovolenou přesně podle vašich přání.</p>
+    <a href="kontakt.html" class="btn btn-white">Poptat zájezd na míru →</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo"><div class="nav-logo-icon">🐾</div><span class="nav-logo-text">B&H Travel</span></a>
+      <p>Cestovní agentura s tlapkou na srdci.</p>
+    </div>
+    <div class="fcol"><h4>Navigace</h4><a href="index.html">Domů</a><a href="destinace.html">Destinace</a><a href="zajezdy.html">Zájezdy</a><a href="o-nas.html">O nás</a></div>
+    <div class="fcol"><h4>Služby</h4><a href="zajezdy.html">Pet-friendly zájezdy</a><a href="zajezdy.html">Luxusní pobyty</a><a href="kontakt.html">Na míru</a></div>
+    <div class="fcol"><h4>Podpora</h4><a href="kontakt.html">Kontakt</a><a href="#">FAQ</a><a href="#">Obchodní podmínky</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Bazzik & Hejlinka Travel. 🐾</p><div class="fsocials"><a href="#">📘</a><a href="#">📸</a><a href="#">🐦</a></div></div>
+</footer>
+<script>
+const nav=document.getElementById('navbar');window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>50)});
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.15});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

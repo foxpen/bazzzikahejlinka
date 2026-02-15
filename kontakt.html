@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kontakt – Bazzik & Hejlinka Travel</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#faf6f0;--sand-dark:#f0e8da;--ocean:#1a6985;--ocean-deep:#0d4f66;--ocean-light:#e6f4f8;--sunset:#e8734a;--sunset-light:#fff0ea;--gold:#c8956c;--gold-light:#f5e6d0;--forest:#2d6a4f;--forest-light:#e8f5ee;--text:#2c2418;--text2:#7a6e5f;--white:#ffffff;--shadow:0 4px 30px rgba(44,36,24,0.08);--shadow-lg:0 12px 50px rgba(44,36,24,0.12)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:'DM Sans',sans-serif;background:var(--sand);color:var(--text);overflow-x:hidden;line-height:1.7}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 48px;display:flex;justify-content:space-between;align-items:center;background:rgba(250,246,240,0.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(200,149,108,0.15);transition:all .3s}
+nav.scrolled{padding:10px 48px;box-shadow:var(--shadow)}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nav-logo-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--ocean),var(--sunset));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;box-shadow:0 4px 15px rgba(26,105,133,0.25)}
+.nav-logo-text{font-family:'Playfair Display',serif;font-weight:800;font-size:22px;color:var(--ocean-deep)}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{color:var(--text2);text-decoration:none;font-weight:600;font-size:14px;padding:8px 18px;border-radius:10px;transition:all .3s}
+.nav-links a:hover,.nav-links a.active{color:var(--ocean);background:var(--ocean-light)}
+.nav-cta{padding:10px 24px;background:var(--sunset);color:#fff;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;transition:all .3s;box-shadow:0 4px 15px rgba(232,115,74,0.3)}
+.nav-cta:hover{transform:translateY(-2px)}
+.mob-btn{display:none;background:none;border:none;color:var(--text);font-size:26px;cursor:pointer}
+.page-hero{padding:140px 48px 80px;text-align:center;position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(180deg,var(--forest-light) 0%,var(--sand) 100%);z-index:0}
+.page-hero>*{position:relative;z-index:1}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,60px);margin-bottom:16px}
+.page-hero p{color:var(--text2);font-size:18px;max-width:560px;margin:0 auto}
+.section-pad{padding:80px 48px;max-width:1280px;margin:0 auto}
+
+/* CONTACT LAYOUT */
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:24px}
+.ci-card{background:var(--white);border-radius:20px;padding:28px;box-shadow:var(--shadow);transition:all .3s;border:1px solid rgba(200,149,108,0.1)}
+.ci-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.ci-card h3{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:16px;color:var(--ocean)}
+.ci-item{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+.ci-item:last-child{margin-bottom:0}
+.ci-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ci-icon-loc{background:var(--sunset-light)}
+.ci-icon-mail{background:var(--ocean-light)}
+.ci-icon-phone{background:var(--forest-light)}
+.ci-icon-clock{background:var(--gold-light)}
+.ci-label{font-size:13px;color:var(--text2);margin-bottom:2px}
+.ci-value{font-weight:700;font-size:15px}
+.ci-value a{color:var(--text);text-decoration:none}
+.ci-value a:hover{color:var(--ocean)}
+
+/* MAP PLACEHOLDER */
+.map-card{background:var(--white);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(200,149,108,0.1)}
+.map-placeholder{height:200px;background:linear-gradient(135deg,var(--ocean-light),var(--gold-light));display:flex;align-items:center;justify-content:center;font-size:80px;position:relative}
+.map-placeholder::after{content:'Tlapková 42, Praha 1';position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:var(--white);padding:6px 16px;border-radius:8px;font-size:13px;font-weight:600;color:var(--text)}
+.map-card-body{padding:20px;text-align:center}
+.map-card-body p{color:var(--text2);font-size:14px}
+
+/* FORM */
+.contact-form{background:var(--white);border-radius:24px;padding:44px;box-shadow:var(--shadow-lg);border:1px solid rgba(200,149,108,0.1)}
+.cf-title{font-family:'Playfair Display',serif;font-size:28px;margin-bottom:8px}
+.cf-desc{color:var(--text2);font-size:15px;margin-bottom:32px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:var(--text)}
+.fg input,.fg select,.fg textarea{width:100%;padding:14px 18px;border:2px solid rgba(200,149,108,0.2);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:15px;color:var(--text);background:var(--sand);transition:all .3s;outline:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--ocean);background:var(--white);box-shadow:0 0 0 4px rgba(26,105,133,0.1)}
+.fg textarea{min-height:140px;resize:vertical}
+.fg select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237a6e5f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:14px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:15px;cursor:pointer;transition:all .3s;text-decoration:none;border:none}
+.btn-primary{background:var(--ocean);color:#fff;box-shadow:0 6px 20px rgba(26,105,133,0.3)}
+.btn-primary:hover{transform:translateY(-3px);background:var(--ocean-deep)}
+
+/* PET NOTICE */
+.pet-notice{background:var(--sunset-light);border-radius:16px;padding:24px;margin-top:24px;display:flex;align-items:center;gap:16px;border:1px solid rgba(232,115,74,0.15)}
+.pet-notice-icon{font-size:36px;flex-shrink:0}
+.pet-notice p{color:var(--text2);font-size:14px;line-height:1.7}
+.pet-notice strong{color:var(--sunset)}
+
+/* FAQ */
+.faq-section{margin-top:80px}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.faq-card{background:var(--white);border-radius:16px;padding:28px;box-shadow:var(--shadow);border:1px solid rgba(200,149,108,0.1);transition:all .3s}
+.faq-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.faq-q{font-family:'Playfair Display',serif;font-size:18px;margin-bottom:10px;color:var(--ocean)}
+.faq-a{color:var(--text2);font-size:14px;line-height:1.7}
+
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--sunset);margin-bottom:12px}
+.section-label .dot{width:8px;height:8px;background:var(--sunset);border-radius:50%}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,42px);margin-bottom:16px}
+.section-desc{color:var(--text2);max-width:560px;font-size:17px;margin-bottom:50px}
+
+.fade-in{opacity:0;transform:translateY(30px);transition:all .6s ease-out}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+footer{background:var(--text);color:rgba(255,255,255,0.7);padding:60px 48px 30px}
+.footer-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand p{margin-top:16px;font-size:14px;line-height:1.7;max-width:300px}
+.footer-brand .nav-logo{margin-bottom:8px}.footer-brand .nav-logo-text{color:#fff}
+.fcol h4{font-family:'Playfair Display',serif;color:#fff;margin-bottom:16px;font-size:16px}
+.fcol a{display:block;color:rgba(255,255,255,0.55);text-decoration:none;font-size:14px;margin-bottom:10px;transition:color .3s}
+.fcol a:hover{color:var(--sunset)}
+.footer-bottom{max-width:1280px;margin:0 auto;padding-top:24px;border-top:1px solid rgba(255,255,255,0.1);display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.fsocials{display:flex;gap:12px}.fsocials a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:18px}
+
+@media(max-width:1024px){.contact-grid{grid-template-columns:1fr}.faq-grid{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){nav{padding:12px 20px}.nav-links{display:none}.mob-btn{display:block}.nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--sand);padding:20px;box-shadow:var(--shadow)}.page-hero{padding:120px 20px 60px}.section-pad{padding:60px 20px}.frow{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr}.footer-bottom{flex-direction:column;gap:12px}}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo"><div class="nav-logo-icon">🐾</div><span class="nav-logo-text">B&H Travel</span></a>
+  <button class="mob-btn" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Domů</a></li>
+    <li><a href="destinace.html">Destinace</a></li>
+    <li><a href="zajezdy.html">Zájezdy</a></li>
+    <li><a href="o-nas.html">O nás</a></li>
+    <li><a href="kontakt.html" class="active">Kontakt</a></li>
+  </ul>
+  <a href="kontakt.html" class="nav-cta">Naplánovat cestu ✈️</a>
+</nav>
+
+<div class="page-hero">
+  <h1>✉️ Kontaktujte nás</h1>
+  <p>Napište nám – Bazzik i Hejlinka se těší na vaši zprávu! Odpovídáme do 24 hodin.</p>
+</div>
+
+<div class="section-pad">
+  <div class="contact-grid">
+
+    <!-- LEFT: INFO -->
+    <div class="contact-info">
+      <div class="ci-card fade-in">
+        <h3>Spojte se s námi</h3>
+        <div class="ci-item">
+          <div class="ci-icon ci-icon-loc">📍</div>
+          <div><div class="ci-label">Adresa</div><div class="ci-value">Tlapková 42, Praha 1, 110 00</div></div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon ci-icon-mail">📧</div>
+          <div><div class="ci-label">E-mail</div><div class="ci-value"><a href="mailto:ahoj@bazzik-hejlinka.cz">ahoj@bazzik-hejlinka.cz</a></div></div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon ci-icon-phone">📱</div>
+          <div><div class="ci-label">Telefon</div><div class="ci-value"><a href="tel:+420777123456">+420 777 123 456</a></div></div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon ci-icon-clock">🕐</div>
+          <div><div class="ci-label">Otevírací doba</div><div class="ci-value">Po–Pá 9:00–18:00</div></div>
+        </div>
+      </div>
+
+      <div class="map-card fade-in">
+        <div class="map-placeholder">🗺️</div>
+        <div class="map-card-body">
+          <p>Navštivte naši kancelář v centru Prahy – pejsky vítáme!</p>
+        </div>
+      </div>
+
+      <div class="pet-notice fade-in">
+        <div class="pet-notice-icon">🐾</div>
+        <p>Naše kancelář je <strong>plně pet-friendly</strong>! Přijďte i se svým čtyřnohým kamarádem – Bazzik s Hejlinkou se na vás všechny těší. Misky s vodou a pamlsky máme připravené.</p>
+      </div>
+    </div>
+
+    <!-- RIGHT: FORM -->
+    <div class="contact-form fade-in">
+      <h2 class="cf-title">Napište nám</h2>
+      <p class="cf-desc">Vyplňte formulář a my se vám ozveme do 24 hodin.</p>
+      <div class="frow">
+        <div class="fg"><label>Jméno *</label><input type="text" placeholder="Vaše jméno"></div>
+        <div class="fg"><label>E-mail *</label><input type="email" placeholder="vas@email.cz"></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>Telefon</label><input type="tel" placeholder="+420 ..."></div>
+        <div class="fg"><label>Počet osob</label><input type="number" placeholder="2" min="1"></div>
+      </div>
+      <div class="fg"><label>Zájem o</label>
+        <select>
+          <option>Vyberte typ zájezdu...</option>
+          <option>🌊 Tlapky na pláži</option>
+          <option>🏔️ Horská expedice</option>
+          <option>👑 Luxusní únik</option>
+          <option>👨‍👩‍👧‍👦 Rodinné dobrodružství</option>
+          <option>🐾 Vlastní zájezd na míru</option>
+        </select>
+      </div>
+      <div class="fg"><label>Preferovaný termín</label><input type="text" placeholder="např. červen 2026, flexibilní..."></div>
+      <div class="fg"><label>Cestujete s mazlíčkem?</label>
+        <select>
+          <option>Vyberte...</option>
+          <option>🐕 Ano, se psem</option>
+          <option>🐈 Ano, s kočkou</option>
+          <option>🐾 Ano, s jiným mazlíčkem</option>
+          <option>Bez mazlíčka</option>
+        </select>
+      </div>
+      <div class="fg"><label>Zpráva</label><textarea placeholder="Napište nám, co byste si představovali..."></textarea></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="alert('🐾 Díky za zprávu! Bazzik a Hejlinka se na ni hned podívají!')">🐾 Odeslat zprávu</button>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-section">
+    <div class="section-label"><span class="dot"></span> Časté otázky</div>
+    <h2 class="section-title">FAQ</h2>
+    <p class="section-desc">Odpovědi na nejčastější dotazy našich klientů.</p>
+
+    <div class="faq-grid">
+      <div class="faq-card fade-in">
+        <div class="faq-q">Mohu vzít na zájezd svého psa?</div>
+        <div class="faq-a">Samozřejmě! Většina našich zájezdů je pet-friendly. U každé destinace uvádíme, zda je vhodná pro mazlíčky. Poradíme i s veterinárními požadavky.</div>
+      </div>
+      <div class="faq-card fade-in">
+        <div class="faq-q">Jak probíhá rezervace?</div>
+        <div class="faq-a">Stačí nám napsat přes formulář nebo zavolat. Do 24 hodin vám připravíme nabídku na míru. Po schválení složíte zálohu a my se postaráme o zbytek.</div>
+      </div>
+      <div class="faq-card fade-in">
+        <div class="faq-q">Jsou ceny konečné?</div>
+        <div class="faq-a">Uvedené ceny jsou orientační a za osobu. Konečná cena závisí na termínu, počtu osob a dalších přáních. Vždy vám pošleme detailní kalkulaci předem.</div>
+      </div>
+      <div class="faq-card fade-in">
+        <div class="faq-q">Lze zájezd stornovat?</div>
+        <div class="faq-a">Ano, storno je možné dle našich obchodních podmínek. Doporučujeme také cestovní pojištění, které vám rádi pomůžeme sjednat.</div>
+      </div>
+      <div class="faq-card fade-in">
+        <div class="faq-q">Nabízíte skupinové zájezdy?</div>
+        <div class="faq-a">Ano! Pro skupiny nad 10 osob nabízíme speciální ceny a možnost sestavení programu na míru. Kontaktujte nás pro individuální nabídku.</div>
+      </div>
+      <div class="faq-card fade-in">
+        <div class="faq-q">Jaké dokumenty potřebuji?</div>
+        <div class="faq-a">Záleží na destinaci – vždy vás informujeme o potřebných dokumentech včetně pasů pro mazlíčky. S vyřizováním víz vám rádi pomůžeme.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo"><div class="nav-logo-icon">🐾</div><span class="nav-logo-text">B&H Travel</span></a>
+      <p>Cestovní agentura s tlapkou na srdci.</p>
+    </div>
+    <div class="fcol"><h4>Navigace</h4><a href="index.html">Domů</a><a href="destinace.html">Destinace</a><a href="zajezdy.html">Zájezdy</a><a href="o-nas.html">O nás</a></div>
+    <div class="fcol"><h4>Služby</h4><a href="zajezdy.html">Pet-friendly zájezdy</a><a href="zajezdy.html">Luxusní pobyty</a><a href="kontakt.html">Na míru</a></div>
+    <div class="fcol"><h4>Podpora</h4><a href="kontakt.html">Kontakt</a><a href="#">FAQ</a><a href="#">Obchodní podmínky</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Bazzik & Hejlinka Travel. 🐾</p><div class="fsocials"><a href="#">📘</a><a href="#">📸</a><a href="#">🐦</a></div></div>
+</footer>
+<script>
+const nav=document.getElementById('navbar');window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>50)});
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.15});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
